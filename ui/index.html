@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Session Map</title>
+    <!-- INLINE_STYLES -->
+  </head>
+  <body>
+    <div id="app" class="sm-shell">
+      <header class="sm-topbar">
+        <div class="sm-brand">
+          <span class="sm-brand-dot" id="brand-status-dot" aria-hidden="true"></span>
+          <div class="sm-brand-text">
+            <h1 class="sm-title" id="ui-title">Session Map</h1>
+            <span class="sm-subtitle" id="session-subtitle">Connecting…</span>
+          </div>
+        </div>
+
+        <div class="sm-controls" id="controls-toolbar" role="toolbar" aria-label="Session Map controls">
+          <!-- Custom Material You 3 Session Dropdown -->
+          <div class="sm-dropdown" id="session-dropdown">
+            <button
+              type="button"
+              id="session-dropdown-btn"
+              class="sm-dropdown-trigger md-ripple-host"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="session-dropdown-menu"
+              aria-label="Session selector"
+            >
+              <span class="sm-dd-dot" id="session-dropdown-dot" aria-hidden="true"></span>
+              <span class="sm-dd-label" id="session-dropdown-label">Auto (Active)</span>
+              <svg
+                id="session-dropdown-chevron"
+                class="sm-dd-chevron"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 9l6 6 6-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div
+              id="session-dropdown-menu"
+              class="sm-dropdown-menu"
+              role="listbox"
+              aria-label="Sessions"
+              tabindex="-1"
+              hidden
+            ></div>
+          </div>
+
+          <div class="sm-segmented" data-seg-group="scale" role="group" aria-label="Context scale">
+            <span class="sm-seg-indicator" aria-hidden="true"></span>
+            <button type="button" class="sm-seg-btn md-ripple-host is-active" data-scale="auto">Auto</button>
+            <button type="button" class="sm-seg-btn md-ripple-host" data-scale="200k">200K</button>
+            <button type="button" class="sm-seg-btn md-ripple-host" data-scale="1m">1M</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="sm-grid">
+        <section class="sm-pane sm-map-pane" aria-label="Session Activity Map">
+          <div class="sm-map-stage">
+            <svg
+              id="session-svg"
+              class="sm-svg"
+              viewBox="0 0 600 540"
+              role="img"
+              aria-label="Hub and spoke session map"
+            >
+              <defs>
+                <filter id="pulse-glow" x="-70%" y="-70%" width="240%" height="240%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <radialGradient id="hub-aura-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#4F94FF" stop-opacity="0.34" />
+                  <stop offset="55%" stop-color="#2563EB" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Background concentric radar orbits -->
+              <g id="layer-orbits" aria-hidden="true">
+                <circle class="sm-orbit" cx="300" cy="270" r="112" />
+                <circle class="sm-orbit sm-orbit-outer" cx="300" cy="270" r="190" />
+              </g>
+
+              <!-- Spokes from center hub to 10 stations -->
+              <g id="layer-spokes" aria-hidden="true"></g>
+
+              <!-- Route trail connecting last 6 visited stations -->
+              <g id="layer-route" aria-hidden="true"></g>
+
+              <!-- Animated pulse particles & arrival ripples -->
+              <g id="layer-pulses" aria-hidden="true"></g>
+
+              <!-- 10 interactive station nodes -->
+              <g id="layer-stations"></g>
+
+              <!-- Central Hub with Context Saturation Ring -->
+              <g id="layer-hub" class="sm-hub">
+                <circle
+                  id="hub-aura"
+                  class="sm-hub-aura"
+                  cx="300"
+                  cy="270"
+                  r="98"
+                  fill="url(#hub-aura-grad)"
+                />
+                <circle class="sm-hub-bg" cx="300" cy="270" r="76" />
+                <circle class="sm-ring-track" cx="300" cy="270" r="66" />
+                <circle
+                  id="context-ring-arc"
+                  class="sm-ring-progress"
+                  cx="300"
+                  cy="270"
+                  r="66"
+                  transform="rotate(-90 300 270)"
+                />
+                <circle
+                  id="context-ring-bead"
+                  class="sm-ring-bead is-hidden"
+                  cx="300"
+                  cy="204"
+                  r="5"
+                  filter="url(#pulse-glow)"
+                />
+
+                <g class="sm-hub-status-group">
+                  <circle id="hub-status-dot" class="sm-hub-status-dot" cx="277" cy="233" r="4" />
+                  <text id="hub-status-label" class="sm-hub-status" x="286" y="237">LIVE</text>
+                </g>
+
+                <text id="hub-percent" class="sm-hub-percent" x="300" y="272" text-anchor="middle">0%</text>
+                <text id="hub-tokens" class="sm-hub-tokens" x="300" y="292" text-anchor="middle">0 / 1M</text>
+                <text id="hub-model" class="sm-hub-model" x="300" y="313" text-anchor="middle">Waiting…</text>
+              </g>
+            </svg>
+          </div>
+
+          <footer class="sm-stats-bar">
+            <div class="sm-stat">
+              <span class="sm-stat-label" id="lbl-stat-input">Input</span>
+              <span class="sm-stat-value" id="val-stat-input">0</span>
+            </div>
+            <div class="sm-stat">
+              <span class="sm-stat-label" id="lbl-stat-cache">Cache</span>
+              <span class="sm-stat-value" id="val-stat-cache">0</span>
+            </div>
+            <div class="sm-stat">
+              <span class="sm-stat-label" id="lbl-stat-output">Output</span>
+              <span class="sm-stat-value" id="val-stat-output">0</span>
+            </div>
+            <div class="sm-stat">
+              <span class="sm-stat-label" id="lbl-stat-calls">Calls</span>
+              <span class="sm-stat-value" id="val-stat-calls">0</span>
+            </div>
+          </footer>
+        </section>
+
+        <section class="sm-pane sm-feed-pane" aria-label="Recent Calls Feed">
+          <div class="sm-feed-header">
+            <div class="sm-feed-title-row">
+              <h2 class="sm-feed-title" id="ui-feed-title">Recent Calls</h2>
+              <span class="sm-count-pill" id="feed-count">0</span>
+            </div>
+            <button type="button" class="sm-filter-chip md-ripple-host is-hidden" id="btn-clear-filter">
+              <span class="sm-filter-chip-dot" id="filter-chip-dot" aria-hidden="true"></span>
+              <span id="filter-chip-text">Files</span>
+              <span class="sm-filter-chip-x" aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="sm-feed-list" id="feed-list" role="list"></div>
+        </section>
+      </main>
+    </div>
+    <!-- INLINE_SCRIPT -->
+  </body>
+</html>

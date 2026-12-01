@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "session-map",
+  "displayName": "Session Map",
+  "version": "1.0.0",
+  "description": "Интерактивная карта сессий Antigravity в реальном времени: 10 станций, импульсы инструментов, маршрут переходов и кольцо заполнения контекста.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Kockers Development",
+    "url": "https://github.com/kockers-development"
+  },
+  "homepage": "https://github.com/kockers-development/session-map",
+  "repository": "https://github.com/kockers-development/session-map",
+  "license": "MIT",
+  "skills": "skills",
+  "keywords": [
+    "plugin",
+    "mcp",
+    "antigravity",
+    "session-map",
+    "visualizer",
+    "context"
+  ],
+  "suggestedPrompts": [
+    "Open the live Session Map panel",
+    "Inspect live tool calls and context saturation in Session Map",
+    "Summarize current session tool activity and context usage"
+  ]
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <!-- Outer dashed sapphire-blue radar rings (with >=10% margin: radius 46 -> bounds 18..110) -->
+  <circle cx="64" cy="64" r="46" stroke="#4F94FF" stroke-opacity="0.44" stroke-width="2" stroke-dasharray="5 5" />
+  <circle cx="64" cy="64" r="29" stroke="#A8C8FF" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="3 4" />
+
+  <!-- Spokes -->
+  <g stroke="#8493AC" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round">
+    <line x1="64" y1="64" x2="64" y2="18" />
+    <line x1="64" y1="64" x2="104" y2="41" />
+    <line x1="64" y1="64" x2="104" y2="87" />
+    <line x1="64" y1="64" x2="64" y2="110" />
+    <line x1="64" y1="64" x2="24" y2="87" />
+    <line x1="64" y1="64" x2="24" y2="41" />
+  </g>
+
+  <!-- Active sapphire blue route curves -->
+  <path d="M 24 87 Q 64 60 104 41" stroke="#4F94FF" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.92" />
+  <path d="M 104 41 Q 68 62 64 18" stroke="#A8C8FF" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.88" />
+
+  <!-- Active pulse particles -->
+  <circle cx="84" cy="52" r="4.2" fill="#4F94FF" />
+  <circle cx="64" cy="40" r="3.6" fill="#D6E4FF" />
+
+  <!-- Outer station nodes -->
+  <circle cx="64" cy="18" r="7" fill="#4F94FF" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="104" cy="41" r="7" fill="#38BDF8" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="104" cy="87" r="7" fill="#A8C8FF" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="64" cy="110" r="7" fill="#2563EB" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="24" cy="87" r="7" fill="#34D399" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="24" cy="41" r="7" fill="#C084FC" stroke="#0F131A" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Central hub & sapphire blue context saturation ring -->
+  <circle cx="64" cy="64" r="19" fill="#1B212C" stroke="#3E4A5E" stroke-width="1.2" />
+  <circle cx="64" cy="64" r="14.5" stroke="#2E3748" stroke-width="4" />
+  <path
+    d="M 64 49.5 A 14.5 14.5 0 1 1 51.44 71.25"
+    stroke="#4F94FF"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <circle cx="64" cy="64" r="5" fill="#4F94FF" />
+</svg>
