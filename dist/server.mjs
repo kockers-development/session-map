@@ -17379,7 +17379,7 @@ function mapToolCallToStation(toolName, args) {
     const serverName = getArgString(args, ["ServerName", "serverName"]);
     const mcpTool = getArgString(args, ["ToolName", "toolName"]);
     const serverLower = serverName.toLowerCase();
-    if (serverLower === "codebase-memory-mcp" || serverLower.includes("echo-memory")) {
+    if (serverLower.includes("codebase-memory") || serverLower.includes("echo-memory")) {
       return {
         station: "memory",
         target: sanitizeText(mcpTool ? `${serverName}/${mcpTool}` : serverName, 36)
@@ -17571,18 +17571,33 @@ function createEmptyStationCounts() {
     hooks: 0
   };
 }
+var EFFORT_LABELS = {
+  xhigh: "XHigh",
+  high: "High",
+  medium: "Medium",
+  low: "Low",
+  minimal: "Minimal"
+};
 function humanizeModelName(raw) {
   const trimmed = raw.trim();
   if (!trimmed) return "Unknown Model";
-  const cleaned = trimmed.replace(/^models\//i, "").replace(/-(?:high|medium|low|minimal|thinking|preview|latest)$/i, "");
-  const parts = cleaned.split(/[-_]+/).filter(Boolean);
+  const withoutPrefix = trimmed.replace(/^models\//i, "");
+  let effort = "";
+  let base = withoutPrefix;
+  const effortMatch = base.match(/-(xhigh|high|medium|low|minimal)$/i);
+  if (effortMatch) {
+    effort = EFFORT_LABELS[effortMatch[1].toLowerCase()] ?? "";
+    base = base.slice(0, -effortMatch[0].length);
+  }
+  const parts = base.split(/[-_]+/).filter((part) => Boolean(part) && !/^(?:tiered|thinking|preview|latest)$/i.test(part));
   if (parts.length === 0) return trimmed;
-  return parts.map((part) => {
+  const formatted = parts.map((part) => {
     if (/^\d+(?:\.\d+)*$/.test(part)) return part;
     if (/^gpt$/i.test(part)) return "GPT";
     if (/^o\d+$/i.test(part)) return part.toLowerCase();
     return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
   }).join(" ");
+  return effort ? `${formatted} (${effort})` : formatted;
 }
 function detectContextLimit(modelRaw, contextScale = "auto") {
   if (contextScale === "200k") return 2e5;

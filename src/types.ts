@@ -120,18 +120,34 @@ export function createEmptyStationCounts(): Record<StationId, number> {
   };
 }
 
+const EFFORT_LABELS: Record<string, string> = {
+  xhigh: "XHigh",
+  high: "High",
+  medium: "Medium",
+  low: "Low",
+  minimal: "Minimal",
+};
+
 export function humanizeModelName(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return "Unknown Model";
 
-  const cleaned = trimmed
-    .replace(/^models\//i, "")
-    .replace(/-(?:high|medium|low|minimal|thinking|preview|latest)$/i, "");
+  const withoutPrefix = trimmed.replace(/^models\//i, "");
+  let effort = "";
+  let base = withoutPrefix;
 
-  const parts = cleaned.split(/[-_]+/).filter(Boolean);
+  const effortMatch = base.match(/-(xhigh|high|medium|low|minimal)$/i);
+  if (effortMatch) {
+    effort = EFFORT_LABELS[effortMatch[1]!.toLowerCase()] ?? "";
+    base = base.slice(0, -effortMatch[0].length);
+  }
+
+  const parts = base
+    .split(/[-_]+/)
+    .filter((part) => Boolean(part) && !/^(?:tiered|thinking|preview|latest)$/i.test(part));
   if (parts.length === 0) return trimmed;
 
-  return parts
+  const formatted = parts
     .map((part) => {
       if (/^\d+(?:\.\d+)*$/.test(part)) return part;
       if (/^gpt$/i.test(part)) return "GPT";
@@ -139,6 +155,8 @@ export function humanizeModelName(raw: string): string {
       return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
     })
     .join(" ");
+
+  return effort ? `${formatted} (${effort})` : formatted;
 }
 
 export function detectContextLimit(modelRaw: string, contextScale: ContextScale = "auto"): number {

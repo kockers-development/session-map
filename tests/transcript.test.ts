@@ -25,7 +25,13 @@ afterEach(() => {
 
 describe("transcript parser & live discovery", () => {
   it("humanizes model names and detects context limits", () => {
-    assert.equal(humanizeModelName("gemini-4-neon-high"), "Gemini 4 Neon");
+    assert.equal(humanizeModelName("gemini-4-neon-high"), "Gemini 4 Neon (High)");
+    assert.equal(humanizeModelName("gemini-4-neon-medium"), "Gemini 4 Neon (Medium)");
+    assert.equal(humanizeModelName("gemini-4-hydrogen-tiered-high"), "Gemini 4 Hydrogen (High)");
+    assert.equal(humanizeModelName("gemini-4-hydrogen-tiered-xhigh"), "Gemini 4 Hydrogen (XHigh)");
+    assert.equal(humanizeModelName("gemini-4-hydrogen-medium"), "Gemini 4 Hydrogen (Medium)");
+    assert.equal(humanizeModelName("gemini-3.5-flash-lite"), "Gemini 3.5 Flash Lite");
+    assert.equal(humanizeModelName("claude-opus-5-5-medium"), "Claude Opus 5 5 (Medium)");
     assert.equal(humanizeModelName("claude-sonnet-4-5"), "Claude Sonnet 4 5");
     assert.equal(detectContextLimit("gemini-4-neon-high", "auto"), 1_000_000);
     assert.equal(detectContextLimit("claude-3-7-sonnet", "auto"), 200_000);
@@ -80,7 +86,7 @@ describe("transcript parser & live discovery", () => {
     ].join("\n");
 
     const parsed = parseTranscriptContent("abcd1234-5678-90ef", jsonl, Date.now());
-    assert.equal(parsed.modelDisplay, "Gemini 4 Neon");
+    assert.equal(parsed.modelDisplay, "Gemini 4 Neon (High)");
     assert.equal(parsed.contextTokens, 36_000); // latest turn: 12_000 + 24_000
     assert.equal(parsed.totalInputTokens, 27_000);
     assert.equal(parsed.totalCacheTokens, 29_000);

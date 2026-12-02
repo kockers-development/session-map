@@ -1197,7 +1197,11 @@ function renderAll(snapshot: SessionSnapshot): void {
   elHubPercent.textContent = `${Math.round(pct)}%`;
   elHubTokens.textContent = `${formatCompactTokens(snapshot.contextTokens)} / ${formatCompactTokens(snapshot.contextLimit)}`;
   const modelDisplay = snapshot.modelDisplay || TEXT.waitingSession;
-  elHubModel.textContent = modelDisplay.length > 18 ? `${modelDisplay.slice(0, 17)}…` : modelDisplay;
+  const compactModel =
+    modelDisplay.length > 20
+      ? modelDisplay.replace(/^Gemini\s+/i, "G").replace(/^Claude\s+/i, "C ").replace(/\(Medium\)$/, "(Med)")
+      : modelDisplay;
+  elHubModel.textContent = compactModel.length > 20 ? `${compactModel.slice(0, 19)}…` : compactModel;
 
   // Update 10 station nodes
   let totalCalls = 0;

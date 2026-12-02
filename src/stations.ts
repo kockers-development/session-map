@@ -191,7 +191,7 @@ export function mapToolCallToStation(
     const serverName = getArgString(args, ["ServerName", "serverName"]);
     const mcpTool = getArgString(args, ["ToolName", "toolName"]);
     const serverLower = serverName.toLowerCase();
-    if (serverLower === "codebase-memory-mcp" || serverLower.includes("echo-memory")) {
+    if (serverLower.includes("codebase-memory") || serverLower.includes("echo-memory")) {
       return {
         station: "memory",
         target: sanitizeText(mcpTool ? `${serverName}/${mcpTool}` : serverName, 36),

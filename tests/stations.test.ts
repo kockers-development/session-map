@@ -43,9 +43,16 @@ describe("stations mapping", () => {
       mapToolCallToStation("call_mcp_tool", { ServerName: "github", ToolName: "list_prs" }).station,
       "network",
     );
-    // memory via codebase-memory-mcp
+    // memory via codebase-memory-mcp (direct and plugin-prefixed)
     assert.equal(
       mapToolCallToStation("call_mcp_tool", { ServerName: "codebase-memory-mcp", ToolName: "search_graph" }).station,
+      "memory",
+    );
+    assert.equal(
+      mapToolCallToStation("call_mcp_tool", {
+        ServerName: "migrated-settings_codebase-memory-mcp",
+        ToolName: "index_repository",
+      }).station,
       "memory",
     );
     // browser (including invoke_subagent browser override BEFORE agents)
