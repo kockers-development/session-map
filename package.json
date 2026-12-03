@@ -1,6 +1,6 @@
 {
   "name": "@kockers-development/session-map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Плагин и MCP App для Antigravity: живая карта вызовов инструментов, 10 станций, импульсы и заполнение контекста",
   "type": "module",
   "private": true,

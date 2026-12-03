@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "session-map",
   "displayName": "Session Map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Интерактивная карта сессий Antigravity в реальном времени: 10 станций, импульсы инструментов, маршрут переходов и кольцо заполнения контекста.",
   "logo": "assets/logo.svg",
   "author": {

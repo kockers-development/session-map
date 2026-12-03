@@ -1289,7 +1289,7 @@ function applySnapshot(snapshot: SessionSnapshot, allowInitialPulse = false): vo
  * MCP App Client & Polling
  * ============================================================================ */
 
-const app = new App({ name: "Session Map", version: "1.0.0" }, {});
+const app = new App({ name: "Session Map", version: "1.0.1" }, {});
 
 function applyHostTypographyOnly(ctx: ReturnType<App["getHostContext"]>): void {
   // Enforce Material You 3 Dark Blue surface/accent palette; only inherit host font-sans if provided
